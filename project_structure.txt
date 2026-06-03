@@ -1,0 +1,7 @@
+coil_winding_hmi/
+├── main.py
+├── database.py
+├── keypad.py
+├── history.py
+├── styles.py
+└── requirements.txt
