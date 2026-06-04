@@ -36,15 +36,16 @@ class NumericKeypad(QWidget):
         
     def _setup_ui(self) -> None:
         """Setup the keypad UI"""
-        self.setFixedSize(280, 400)
+        self.setFixedSize(350,600)
         self.setStyleSheet(KEYPAD_STYLE)
         
         layout = QVBoxLayout(self)
         layout.setContentsMargins(10, 10, 10, 10)
-        layout.setSpacing(4)
+        layout.setSpacing(0)
         
         # Title
         title_label = QLabel(self.title)
+        title_label.setFixedHeight(40)
         title_label.setStyleSheet("""
             color: #00d9ff;
             font-size: 16px;
@@ -67,14 +68,14 @@ class NumericKeypad(QWidget):
                 font-size: 22px;
                 font-weight: bold;
                 color: #00ff88;
-                min-height: 35px;
+                min-height: 20px;
             }
         """)
         layout.addWidget(self.display)
         
         # Keypad grid
         grid = QGridLayout()
-        grid.setSpacing(8)
+        grid.setSpacing(4)
         
         # Number buttons
         buttons = [
@@ -124,7 +125,7 @@ class NumericKeypad(QWidget):
                 font-size: 14px;
                 font-weight: bold;
                 color: #ff6644;
-                min-height: 40px;
+                min-height: 25px;
             }
             QPushButton:hover {
                 background-color: #5a3d43;
@@ -166,9 +167,16 @@ class NumericKeypad(QWidget):
         self.current_value = value
         self.display.setText(value)
     
-    def show_at(self, pos: QPoint) -> None:
-        """Show keypad at specified position"""
-        self.move(pos)
+    def show_at(self, pos: QPoint = None) -> None:
+        if self.parent():
+            parent_rect = self.parent().geometry()
+
+            x = parent_rect.width() - self.width() - 400
+            y = (parent_rect.height() - self.height()) // 2
+
+            global_pos = self.parent().mapToGlobal(QPoint(x, y))
+            self.move(global_pos)
+
         self.show()
         self.raise_()
 
@@ -194,7 +202,7 @@ class AlphanumericKeyboard(QWidget):
         
     def _setup_ui(self) -> None:
         """Setup the keyboard UI"""
-        self.setFixedSize(700, 500)
+        self.setFixedSize(800, 700)
         self.setStyleSheet(KEYPAD_STYLE)
         
         layout = QVBoxLayout(self)
@@ -203,6 +211,7 @@ class AlphanumericKeyboard(QWidget):
         
         # Title
         title_label = QLabel(self.title)
+        title_label.setFixedHeight(30)
         title_label.setStyleSheet("""
             color: #00d9ff;
             font-size: 16px;
@@ -236,22 +245,25 @@ class AlphanumericKeyboard(QWidget):
             ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'],
             ['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P'],
             ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L'],
-            ['Z', 'X', 'C', 'V', 'B', 'N', 'M']
+                 ['Z', 'X', 'C', 'V', 'B', 'N', 'M']
         ]
         
         for row_keys in rows:
             row_layout = QHBoxLayout()
-            row_layout.setSpacing(2)
-            
+            row_layout.setSpacing(80)
+            row_layout.setContentsMargins(5, 0, 5, 0)
+            row_layout.addStretch()
+
             for key in row_keys:
                 btn = QPushButton(key)
                 btn.setStyleSheet(KEYPAD_BUTTON_STYLE)
                 btn.setFont(QFont('Segoe UI', 14, QFont.Weight.Bold))
-                btn.setFixedSize(55, 38)
+                btn.setFixedSize(55, 50)
                 btn.clicked.connect(lambda _, k=key: self._add_char(k))
                 self.key_buttons.append(btn)
                 row_layout.addWidget(btn)
-            
+
+            row_layout.addStretch()
             layout.addLayout(row_layout)
         
         # Bottom row with special keys
@@ -300,7 +312,7 @@ class AlphanumericKeyboard(QWidget):
                 font-size: 14px;
                 font-weight: bold;
                 color: #ff6644;
-                min-height: 45px;
+                min-height: 30px;
             }
             QPushButton:hover {
                 background-color: #5a3d43;
@@ -369,9 +381,16 @@ class AlphanumericKeyboard(QWidget):
         """Set initial display value"""
         self.current_value = value
         self.display.setText(value)
-    
-    def show_at(self, pos: QPoint) -> None:
-        """Show keyboard at specified position"""
-        self.move(pos)
+        
+    def show_at(self, pos: QPoint = None) -> None:
+        if self.parent():
+            parent_rect = self.parent().geometry()
+
+            x = parent_rect.width() - self.width() - 70
+            y = (parent_rect.height() - self.height()) // 6
+
+            global_pos = self.parent().mapToGlobal(QPoint(x, y))
+            self.move(global_pos)
+
         self.show()
         self.raise_()
