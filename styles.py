@@ -220,8 +220,8 @@ QPushButton {
     font-size: 20px;
     font-weight: bold;
     color: #eaeaea;
-    min-width: 55px;
-    min-height: 55px;
+    min-width: 30px;
+    min-height: 30px;
 }
 QPushButton:hover {
     background-color: #2a2a50;
@@ -240,8 +240,8 @@ QPushButton {
     font-size: 16px;
     font-weight: bold;
     color: #00d9ff;
-    min-width: 55px;
-    min-height: 55px;
+    min-width: 30px;
+    min-height: 30px;
 }
 QPushButton:hover {
     background-color: #1a4a7a;
@@ -259,8 +259,8 @@ QPushButton {
     font-size: 18px;
     font-weight: bold;
     color: white;
-    min-width: 55px;
-    min-height: 55px;
+    min-width: 30px;
+    min-height: 30px;
 }
 QPushButton:hover {
     background-color: #00a66e;
